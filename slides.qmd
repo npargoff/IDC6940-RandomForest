@@ -35,20 +35,20 @@ fraud_data<- fraud_df %>% mutate(fraud_num = as.numeric(is_fraud == "Fraud"))
 
 
 -   Payment fraud is increasing with growing e-commerce and new payment methods.
--   FedNow (July 2023): offers financial institutions to send and receive instant payments any time and every day.
+-   FedNow (2023): offers financial institutions to send and receive instant payments any time and every day [@frbservices2023fednow].
 -   As realtime payments increase, fraud models must flag transactions as they happen.
 
 ::: notes
 System threshold is important because a low threshold flags to many legitimate transactions. These transactions are then manually verified and a majority are confirmed valid. These flag decrease the team urgency to review them due to false positives. Now fraudulent transactions can pass through due to the decrease in urgency. This also increases cost the institution because of increased manual hours to work these requests, increased losses in fraud, and then reputation damage. That is why it is important to develop a model that is precise.  
 :::
 
-## Literature Review
+## Literature Review {.smaller}
 
 -   Accuracy is not used as a measurement metric.
--   Studies use precision, recall, F1, and AUC-PR instead.
--   RF has been proven effective for credit card fraud.
--   Pairing RF and SMOTE is common but not always the best option.
--   Studies use different datasets and metrics resulting in studies that are hard to compare.
+-   Studies use precision, recall, F1, and AUC-PR instead [@aburbeian2023credit; @borketey2024; @wijaya2024comparative].
+-   RF has been proven effective for credit card fraud [@jebaseeli2020fraud; @borketey2024; @salunke2025fraud].
+-   Pairing RF and SMOTE is common but not always the best option [@bhagat2015enhanced; @wijaya2024comparative].
+-   Studies use different datasets and metrics resulting in studies that are hard to compare [@wijaya2024comparative; @salunke2025fraud].
 
 ::: notes
 This study only changed the treatment but kept the models the same
@@ -56,14 +56,14 @@ This study only changed the treatment but kept the models the same
 
 ## Methodology: Random Forest
 
--   Each tree trains on a bootstrap sample of the training data.
+-   Each tree trains on a bootstrap sample of the training data [@scornet2026theory].
     $$D_b \sim \text{Bootstrap}(D), \quad b = 1, \dots, B$$
 -   A random subset of features used for each split.
 -   Assumptions: Observations are independent, but same users appear in training and testing data, and the folds ignore time order.
 
 ## Methodology: Class Imbalance Treatments
 -   Baseline - no adjustment for imbalance.
--   SMOTE-NC - creates synthetic fraud cases from a fraud case and its nearest fraud neighbors.
+-   SMOTE-NC - creates synthetic fraud cases from a fraud case and its nearest fraud neighbors [@chawla2002smote].
 -   Balanced RF - each tree trains on a balanced sample by undersampling legitimate transactions.
 -   Class weighting - fraud cases get more weight when choosing splits. 
 
@@ -105,7 +105,7 @@ $$
 ## Data Exploration and Visualizations {.smaller}
 :::: {.columns}
 ::: {.column width="45%"}
-- 10,000 synthetic transactions, August 2025 to August 2026 (Kaggle, greatcool 2026)
+- 10,000 synthetic transactions, August 2025 to August 2026 [@greatcool2026financial]
 - 2,142 users, no missing values
 - 126 fraud (1.26%)
 - 6 predictors: account type, category, payment method, device type, amount, risk score
@@ -253,3 +253,8 @@ SMOTE-NC's recall went up, but its AUC-PR and F1 still dropped.
 :::
 
 ## Questions?
+
+## References {.smaller .scrollable}
+
+::: {refs}
+:::
